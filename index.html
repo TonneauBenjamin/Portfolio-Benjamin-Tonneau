@@ -99,6 +99,20 @@
   .ic:hover{color:var(--blue);background:var(--blue-soft);transform:translateY(-1px)}
   .ic svg{width:16px;height:16px}
 
+  .toast{
+    position:fixed;right:20px;bottom:20px;z-index:120;
+    display:flex;align-items:center;gap:12px;
+    padding:11px 15px;border-radius:3px;
+    background:var(--paper-2);border:1px solid var(--blue-line);
+    color:var(--ink);font-family:var(--mono);font-size:11.5px;letter-spacing:.03em;
+    box-shadow:0 12px 32px rgba(0,0,0,.45);
+    opacity:0;transform:translateY(10px);pointer-events:none;
+    transition:opacity .25s ease,transform .25s ease;
+  }
+  .toast.show{opacity:1;transform:none;pointer-events:auto}
+  .toast a{color:var(--blue);text-decoration:none;border-bottom:1px solid var(--blue-line);padding-bottom:1px;white-space:nowrap}
+  .toast a:hover{color:var(--ink);border-color:var(--ink)}
+
 
   .lang{display:flex;gap:2px;padding-left:12px;margin-left:6px;border-left:1px solid var(--rule)}
   .lang button{
@@ -1075,6 +1089,8 @@
   </div>
 </footer>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
 const root = document.documentElement;
 
@@ -1148,6 +1164,35 @@ function paint(){
 addEventListener('scroll', paint, {passive:true});
 addEventListener('resize', paint);
 paint();
+
+/* ---------- email links: copy to clipboard + toast with mailto fallback ---------- */
+const toast = document.getElementById('toast');
+let toastTimer;
+function showEmailToast(email){
+  const isFr = root.getAttribute('data-lang') === 'fr';
+  const label = isFr ? `Copié : ${email}` : `Copied: ${email}`;
+  const action = isFr ? 'Ouvrir mail →' : 'Open mail →';
+  toast.innerHTML = `<span>${label}</span><a href="mailto:${email}">${action}</a>`;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> toast.classList.remove('show'), 4500);
+}
+document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{
+  a.addEventListener('click', e=>{
+    e.preventDefault();
+    const email = a.getAttribute('href').replace(/^mailto:/, '');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).catch(()=>{});
+    } else {
+      const t = document.createElement('textarea');
+      t.value = email; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); } catch(_){}
+      document.body.removeChild(t);
+    }
+    showEmailToast(email);
+  });
+});
 </script>
 
 </body>
