@@ -481,20 +481,20 @@
   <div class="wrap sec rv">
     <div class="track"><span class="node"></span><div class="stick">
       <h2><span lang="en">About</span><span lang="fr">À propos</span></h2>
-      <span class="hint" lang="en">Hong Kong → Paris<br>→ Nanjing</span>
-      <span class="hint" lang="fr">Hong Kong → Paris<br>→ Nankin</span>
+      <span class="hint" lang="en">Hong Kong → Paris<br>→ Nanjing → Madrid</span>
+      <span class="hint" lang="fr">Hong Kong → Paris<br>→ Nankin → Madrid</span>
     </div></div>
 
     <div class="prose">
       <div lang="en">
         <p>I am a fourth-year engineering student at EFREI Paris, specialising in data engineering. I grew up in Hong Kong and did all twelve years of school at the French International School there, then spent the autumn of 2025 on exchange at Southeast University in Nanjing.</p>
         <p>The part I care about sits between the raw source and the decision: pulling from an API, cleaning what comes back, designing the schema that holds it, then putting a model or a dashboard on top. My <b>CERT-FR vulnerability pipeline</b> is the project I would most like to be asked about. It runs from two public APIs all the way to an automated alert in someone's inbox.</p>
-        <p>Currently Business Intelligence Developer Trainee on Pulse by RHG at Radisson Hotel Group in Madrid, optimizing ClickHouse queries and data pipelines. Everything below is on GitHub.</p>
+        <p>Currently Business Intelligence Developer Trainee on Pulse by RHG at Radisson Hotel Group in Madrid, optimizing ClickHouse pipelines, backend latency, and full-stack BI features. Everything below is on GitHub.</p>
       </div>
       <div lang="fr">
         <p>Je suis étudiant en 4ᵉ année d'ingénieur à l'EFREI Paris, spécialisation data engineering. J'ai grandi à Hong Kong, où j'ai fait mes douze années de scolarité au Lycée Français International, puis j'ai passé l'automne 2025 en échange à Southeast University, à Nankin.</p>
         <p>Ce qui m'intéresse se situe entre la source brute et la décision : interroger une API, nettoyer ce qui revient, concevoir le schéma qui va l'accueillir, puis poser un modèle ou un tableau de bord par-dessus. Mon <b>pipeline de vulnérabilités CERT-FR</b> est le projet sur lequel j'aimerais le plus être interrogé. Il part de deux API publiques et va jusqu'à l'alerte automatique dans une boîte mail.</p>
-        <p>Actuellement stagiaire Business Intelligence Developer sur Pulse by RHG chez Radisson Hotel Group à Madrid, où j'optimise les requêtes ClickHouse et les flux de données. Tout ce qui suit est sur GitHub.</p>
+        <p>Actuellement stagiaire Business Intelligence Developer sur Pulse by RHG chez Radisson Hotel Group à Madrid, où j'optimise les pipelines ClickHouse, la latence backend et les fonctionnalités BI full-stack. Tout ce qui suit est sur GitHub.</p>
       </div>
     </div>
   </div>
@@ -866,8 +866,8 @@
       <div class="grp">
         <h3 lang="en">Languages &amp; frameworks</h3><h3 lang="fr">Langages &amp; frameworks</h3>
         <div class="tags">
-          <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">C</span><span class="tag">Java</span>
-          <span class="tag">HTML / CSS / JS</span><span class="tag">Vue 3</span><span class="tag">Django</span><span class="tag">Streamlit</span>
+          <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">TypeScript</span><span class="tag">C</span><span class="tag">Java</span>
+          <span class="tag">HTML / CSS / JS</span><span class="tag">Angular</span><span class="tag">Node.js</span><span class="tag">Vue 3</span><span class="tag">Django</span><span class="tag">Streamlit</span>
         </div>
       </div>
 
@@ -884,7 +884,7 @@
       <div class="grp">
         <h3 lang="en">Tools &amp; platforms</h3><h3 lang="fr">Outils &amp; plateformes</h3>
         <div class="tags">
-          <span class="tag">Docker</span><span class="tag">Apache Kafka</span><span class="tag">Apache Spark</span><span class="tag">Apache Airflow</span><span class="tag">ClickHouse</span><span class="tag">Power BI</span><span class="tag">Azure</span><span class="tag">Git / GitHub</span><span class="tag">Linux</span>
+          <span class="tag">Docker</span><span class="tag">Apache Kafka</span><span class="tag">Apache Spark</span><span class="tag">Apache Airflow</span><span class="tag">ClickHouse</span><span class="tag">Power BI</span><span class="tag">ECharts</span><span class="tag">Azure</span><span class="tag">Git / GitHub</span><span class="tag">Linux</span>
           <span class="tag">Excel</span>
           <span class="tag" lang="en">Agile</span><span class="tag" lang="fr">Méthodologie agile</span>
         </div>
@@ -928,12 +928,14 @@
           <h3 class="role" lang="fr">Stagiaire Business Intelligence Developer</h3>
           <p class="org">Radisson Hotel Group — Pulse by RHG</p>
           <ul>
-            <li lang="en">Data layer engineering on Pulse by RHG, Radisson's proprietary BI and commercial revenue decision platform.</li>
-            <li lang="en">Optimized ClickHouse workloads and SQL queries (scalar hoisting, PREWHERE pushdown) to cut memory usage and query latency for hotel revenue teams.</li>
-            <li lang="en">Overhauled ReviewPro API ingestion pipeline (-90% HTTP calls) and eliminated ZooKeeper bottlenecks via table unpartitioning migrations.</li>
-            <li lang="fr">Ingénierie de la couche data sur Pulse by RHG, la plateforme décisionnelle et de revenue management propriétaire du groupe Radisson.</li>
-            <li lang="fr">Optimisation des traitements ClickHouse et requêtes SQL pour réduire l'empreinte mémoire et accélérer le reporting opérationnel des hôtels.</li>
-            <li lang="fr">Refonte du pipeline d'ingestion API (-90% d'appels HTTP) et résolution de l'explosion de partitions via le dé-partitionnement des tables clés.</li>
+            <li lang="en">Optimized 30+ ClickHouse stored procedures, analytical views, and API queries (scalar hoisting, PREWHERE pushdown, GROUPING SETS, projections), cutting latency and RAM usage.</li>
+            <li lang="en">Overhauled ReviewPro API ingestion pipeline in Python (-90% HTTP calls via batching) and modernized ClickHouse storage (unpartitioning to remove ZooKeeper bottlenecks, dynamic views, atomic swaps).</li>
+            <li lang="en">Reduced dashboard backend ClickHouse latency and added log_comment query tracing on Pulse by RHG.</li>
+            <li lang="en">Delivered full-stack BI features on Pulse 3.0 (TypeScript, Angular, Node.js): new KPIs/filters, Excel exports, French i18n, and platform-wide Dark Mode.</li>
+            <li lang="fr">Optimisation de 30+ procédures stockées, vues analytiques et requêtes API ClickHouse (scalar hoisting, PREWHERE, GROUPING SETS, projections), réduisant latence et consommation RAM.</li>
+            <li lang="fr">Refonte du pipeline d'ingestion API ReviewPro en Python (-90% d'appels HTTP via batching) et modernisation ClickHouse (départitionnement anti-ZooKeeper, vues dynamiques, swaps atomiques).</li>
+            <li lang="fr">Réduction de la latence backend ClickHouse des dashboards et ajout du traçage log_comment sur Pulse by RHG.</li>
+            <li lang="fr">Développement full-stack BI sur Pulse 3.0 (TypeScript, Angular, Node.js) : nouveaux KPI/filtres, exports Excel, internationalisation FR et Dark Mode global.</li>
           </ul>
         </div>
       </article>
