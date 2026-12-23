@@ -5,7 +5,7 @@
 %-------------------------------------------------------------------
 \documentclass[10pt,a4paper]{article}
 
-\usepackage[top=0.65cm,bottom=0.65cm,left=1.25cm,right=1.25cm,noheadfoot]{geometry}
+\usepackage[top=0.55cm,bottom=0.55cm,left=1.2cm,right=1.2cm,noheadfoot]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
@@ -19,50 +19,49 @@
 \linespread{1.0}
 
 % Section styling: crisp, uppercase, controlled spacing
-\titleformat{\section}{\large\bfseries}{}{0em}{\MakeUppercase}[\vspace{1.5pt}\titlerule]
-\titlespacing*{\section}{0pt}{3.5pt plus 1pt minus 1pt}{2.5pt}
+\titleformat{\section}{\large\bfseries}{}{0em}{\MakeUppercase}[\vspace{1.2pt}\titlerule]
+\titlespacing*{\section}{0pt}{3pt plus 1pt minus 1pt}{2pt}
 
 % Bullet list spacing
-\setlist[itemize]{leftmargin=1.25em, itemsep=0.6pt, parsep=0pt, topsep=0.8pt, label=\textbullet}
+\setlist[itemize]{leftmargin=1.2em, itemsep=0.4pt, parsep=0pt, topsep=0.5pt, label=\textbullet}
 
 % Controlled vertical spacing guaranteeing strict 1-page layout
-\newcommand{\secgap}{\vspace{3.5pt plus 1.5pt minus 1pt}}
-\newcommand{\itemgap}{\vspace{2pt plus 1pt minus 0.5pt}}
+\newcommand{\secgap}{\vspace{2.5pt plus 1pt minus 1pt}}
+\newcommand{\itemgap}{\vspace{1.6pt plus 0.8pt minus 0.5pt}}
 
 % \job{Title}{Dates}{Organization}{Location}
 \newcommand{\job}[4]{%
   \textbf{#1} \hfill #2\\
-  \textit{#3} \hfill \textit{#4}\par\vspace{0.5pt}
+  \textit{#3} \hfill \textit{#4}\par\vspace{0.3pt}
 }
 
 % \edu{Institution}{Dates}{Degree}{Location}
 \newcommand{\edu}[4]{%
   \textbf{#1} \hfill #2\\
-  \textit{#3} \hfill \textit{#4}\par\vspace{0.5pt}
+  \textit{#3} \hfill \textit{#4}\par\vspace{0.3pt}
 }
 
 \begin{document}
-\enlargethispage{2cm}
 
 %-------------------- HEADER --------------------
 \begin{center}
-  {\LARGE \textbf{Benjamin Tonneau}}\\[2.5pt]
-  Paris, France \,|\, \href{tel:+33745259906}{+33 7 45 25 99 06} \,|\, benjamintonneau@outlook.com \,|\, \href{https://tonneaubenjamin.github.io/Portfolio-Benjamin-Tonneau/}{\textbf{Portfolio}} \,|\, \href{https://linkedin.com/in/benjamin-tonneau}{LinkedIn} \,|\, \href{https://github.com/TonneauBenjamin}{GitHub}
+  {\LARGE \textbf{Benjamin Tonneau}}\\[2pt]
+  Paris, France \,|\, \href{tel:+33745259906}{+33 7 45 25 99 06} \,|\, benjamintonneau@outlook.com \,|\, \href{https://tonneaubenjamin.github.io/Portfolio-Benjamin-Tonneau/}{{Portfolio}} \,|\, \href{https://linkedin.com/in/benjamin-tonneau}{LinkedIn} \,|\, \href{https://github.com/TonneauBenjamin}{GitHub}
 \end{center}
 
 \secgap
 %-------------------- PROFILE --------------------
 \section{Profile}
-Engineering student (4th year) focused on data, with hands-on experience in real-time data pipelines, statistical analysis, and machine learning (Python, SQL, ClickHouse, Spark). International background (Hong Kong, Nanjing, Madrid). Goal: support strategic decisions through high-performance data engineering and BI reporting.
+Engineering student (4th year) focused on data, with hands-on experience in real-time data pipelines, ClickHouse/SQL optimization, and machine learning (Python, SQL, ClickHouse, Spark, TypeScript). International background (Hong Kong, Nanjing, Madrid). Goal: support strategic decisions through high-performance data engineering and BI reporting.
 
 \secgap
 %-------------------- SKILLS --------------------
 \section{Skills}
-\textbf{Programming \& querying:} Python, SQL (query optimization), ClickHouse, C, Java, HTML/CSS/JavaScript, MATLAB\\[1.5pt]
-\textbf{Data analysis \& ML:} Pandas, NumPy, SciPy, Scikit-learn, PyTorch, deep learning (CNN, MLP), clustering, anomaly detection, statistical modeling\\[1.5pt]
-\textbf{Data engineering:} ETL, Apache Spark (Structured Streaming, batch), Apache Kafka, Apache Airflow, Parquet, MySQL, relational modeling (ERD)\\[1.5pt]
-\textbf{Visualization \& reporting:} Power BI, Matplotlib, Seaborn, Plotly, Streamlit, Excel\\[1.5pt]
-\textbf{Tools:} Git/GitHub, Docker, Linux, Jupyter, Django, Azure, REST APIs, UML
+\textbf{Programming \& querying:} Python, SQL (query optimization), ClickHouse, TypeScript/JavaScript, C, Java, HTML/CSS, MATLAB\\[1.2pt]
+\textbf{Data analysis \& ML:} Pandas, NumPy, SciPy, Scikit-learn, PyTorch, CNN/MLP, clustering, anomaly detection, statistical modeling\\[1.2pt]
+\textbf{Data engineering:} ETL, Apache Spark (Structured Streaming, batch), Apache Kafka, Apache Airflow, Parquet, MySQL, relational modeling (ERD)\\[1.2pt]
+\textbf{Visualization \& reporting:} Power BI, ECharts, Matplotlib, Seaborn, Plotly, Streamlit, Excel\\[1.2pt]
+\textbf{Tools \& frameworks:} Git/GitHub, Docker, Linux, Angular, Node.js, Django, Jupyter, Azure, REST APIs, UML
 
 \secgap
 %-------------------- EXPERIENCE --------------------
@@ -70,15 +69,16 @@ Engineering student (4th year) focused on data, with hands-on experience in real
 
 \job{Business Intelligence Developer Trainee}{Nov 3, 2026 -- Apr 2, 2027 (Ongoing)}{Radisson Hotel Group -- Pulse by RHG}{Madrid, Spain}
 \begin{itemize}
-  \item Engineer the data layer of Pulse by RHG, Radisson's proprietary BI and revenue platform, making workloads faster and leaner
-  \item Optimized 20+ ClickHouse stored procedures and SQL queries (scalar hoisting, PREWHERE pushdown), cutting RAM usage and latency
-  \item Overhauled ReviewPro API pipeline, cutting HTTP calls by 90\% via batching, and eliminated ZooKeeper bottlenecks via unpartitioning
+  \item Optimized 30+ ClickHouse stored procedures, analytical views, and API queries (scalar hoisting, PREWHERE pushdown, GROUPING SETS, projections), cutting latency and RAM usage
+  \item Overhauled ReviewPro API ingestion pipeline in Python (-90\% HTTP calls via batching) and modernized ClickHouse storage (unpartitioning to remove ZooKeeper bottlenecks, dynamic views, atomic swaps)
+  \item Reduced dashboard backend ClickHouse latency and added log\_comment query tracing on Pulse by RHG
+  \item Delivered full-stack BI features on Pulse 3.0 (TypeScript, Angular, Node.js): new KPIs/filters, Excel exports, French i18n, and platform-wide Dark Mode
 \end{itemize}
 
 \itemgap
 \job{Sales \& Operations Intern}{Jan -- Feb 2025}{Darty}{Paris, France}
 \begin{itemize}
-  \item Merchandised audio department, ran live product demonstrations, and analyzed sales to optimize placement
+  \item Merchandised audio department, ran live product demonstrations, and analyzed sales trends to optimize placement
 \end{itemize}
 
 \itemgap
@@ -115,7 +115,7 @@ Engineering student (4th year) focused on data, with hands-on experience in real
 \textbf{Cybersecurity analysis pipeline (Mastercamp ANSSI)} \hfill \textit{Python, Scikit-learn, Django}
 \begin{itemize}
   \item CERT-FR (ANSSI) bulletins and CVEs enriched with CVSS and EPSS scores through the NVD and FIRST APIs
-  \item Random Forest, KMeans and Isolation Forest to prioritize vulnerabilities, with email alerts and Django dashboard
+  \item Random Forest, KMeans, and Isolation Forest to prioritize vulnerabilities, with email alerts and Django dashboard
 \end{itemize}
 
 \itemgap
@@ -133,7 +133,7 @@ Engineering student (4th year) focused on data, with hands-on experience in real
 \secgap
 %-------------------- LANGUAGES & INTERESTS --------------------
 \section{Languages \& Interests}
-\textbf{Languages:} French (native) \,|\, English (Fluent / C1) \,|\, Spanish (B1)\\[1.5pt]
+\textbf{Languages:} French (native) \,|\, English (Fluent / C1) \,|\, Spanish (B1)\\[1.2pt]
 \textbf{Interests:} Badminton (EFREI Sports Office, since 2023) \,|\, Tennis (5 years, recently resumed)
 
 \end{document}

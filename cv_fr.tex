@@ -1,11 +1,11 @@
 %-------------------------------------------------------------------
 % CV COMPATIBLE ATS - Benjamin Tonneau (version française)
 % Format une seule page A4, lisible par les ATS, sans tableau ni colonne multiple.
-% Compilation : pdflatex sur Overleaf / TeX Live.
+% Compilation : pdflatex sur Overleaf. STRICTEMENT 1 PAGE A4.
 %-------------------------------------------------------------------
 \documentclass[10pt,a4paper]{article}
 
-\usepackage[top=0.65cm,bottom=0.65cm,left=1.25cm,right=1.25cm,noheadfoot]{geometry}
+\usepackage[top=0.55cm,bottom=0.55cm,left=1.2cm,right=1.2cm,noheadfoot]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
@@ -22,50 +22,49 @@
 \linespread{1.0}
 
 % Titres de section : nets, majuscules, filet sobre
-\titleformat{\section}{\large\bfseries}{}{0em}{\MakeUppercase}[\vspace{1.5pt}\titlerule]
-\titlespacing*{\section}{0pt}{3.5pt plus 1pt minus 1pt}{2.5pt}
+\titleformat{\section}{\large\bfseries}{}{0em}{\MakeUppercase}[\vspace{1.2pt}\titlerule]
+\titlespacing*{\section}{0pt}{3pt plus 1pt minus 1pt}{2pt}
 
-% Listes a puces compactes
-\setlist[itemize]{leftmargin=1.25em, itemsep=0.6pt, parsep=0pt, topsep=0.8pt, label=\textbullet}
+% Listes a puces compactes et aérées
+\setlist[itemize]{leftmargin=1.2em, itemsep=0.4pt, parsep=0pt, topsep=0.5pt, label=\textbullet}
 
 % Espacements verticaux adaptatifs garantissant 1 seule page A4
-\newcommand{\secgap}{\vspace{3.5pt plus 1.5pt minus 1pt}}
-\newcommand{\itemgap}{\vspace{2pt plus 1pt minus 0.5pt}}
+\newcommand{\secgap}{\vspace{2.5pt plus 1pt minus 1pt}}
+\newcommand{\itemgap}{\vspace{1.6pt plus 0.8pt minus 0.5pt}}
 
 % \job{Intitule}{Dates}{Organisation}{Lieu}
 \newcommand{\job}[4]{%
   \textbf{#1} \hfill #2\\
-  \textit{#3} \hfill \textit{#4}\par\vspace{0.5pt}
+  \textit{#3} \hfill \textit{#4}\par\vspace{0.3pt}
 }
 
 % \edu{Etablissement}{Dates}{Diplome}{Lieu}
 \newcommand{\edu}[4]{%
   \textbf{#1} \hfill #2\\
-  \textit{#3} \hfill \textit{#4}\par\vspace{0.5pt}
+  \textit{#3} \hfill \textit{#4}\par\vspace{0.3pt}
 }
 
 \begin{document}
-\enlargethispage{2cm}
 
 %-------------------- EN-TETE --------------------
 \begin{center}
-  {\LARGE \textbf{Benjamin Tonneau}}\\[2.5pt]
-  Paris, France \,|\, \href{tel:+33745259906}{+33 7 45 25 99 06} \,|\, benjamintonneau@outlook.com \,|\, \href{https://tonneaubenjamin.github.io/Portfolio-Benjamin-Tonneau/}{Portfolio} \,|\, \href{https://linkedin.com/in/benjamin-tonneau}{LinkedIn} \,|\, \href{https://github.com/TonneauBenjamin}{GitHub}
+  {\LARGE \textbf{Benjamin Tonneau}}\\[2pt]
+  Paris, France \,|\, \href{tel:+33745259906}{+33 7 45 25 99 06} \,|\, benjamintonneau@outlook.com \,|\, \href{https://tonneaubenjamin.github.io/Portfolio-Benjamin-Tonneau/}{{Portfolio}} \,|\, \href{https://linkedin.com/in/benjamin-tonneau}{LinkedIn} \,|\, \href{https://github.com/TonneauBenjamin}{GitHub}
 \end{center}
 
 \secgap
 %-------------------- PROFIL --------------------
 \section{Profil}
-Étudiant ingénieur (4\ieme{} année) orienté data, avec une expérience concrète en pipelines de données temps réel, analyse statistique et machine learning (Python, SQL, ClickHouse, Spark). Parcours international (Hong Kong, Nanjing, Madrid). Objectif : accélérer la prise de décision grâce à l'ingénierie des données et au reporting BI haute performance.
+Étudiant ingénieur (4\ieme{} année) orienté data, expérimenté en pipelines temps réel, optimisation ClickHouse/SQL et machine learning (Python, SQL, ClickHouse, Spark, TypeScript). Parcours international (Hong Kong, Nanjing, Madrid). Objectif : accélérer la prise de décision via l'ingénierie des données et la BI haute performance.
 
 \secgap
 %-------------------- COMPETENCES --------------------
 \section{Compétences}
-\textbf{Programmation \& requêtage :} Python, SQL (optimisation de requêtes), ClickHouse, C, Java, HTML/CSS/JavaScript, MATLAB\\[1.5pt]
-\textbf{Analyse de données \& ML :} Pandas, NumPy, SciPy, Scikit-learn, PyTorch, deep learning (CNN, MLP), clustering, détection d'anomalies\\[1.5pt]
-\textbf{Data engineering :} ETL, Apache Spark (Structured Streaming, batch), Apache Kafka, Apache Airflow, Parquet, MySQL, MCD/MLD\\[1.5pt]
-\textbf{Visualisation \& reporting :} Power BI, Matplotlib, Seaborn, Plotly, Streamlit, Excel\\[1.5pt]
-\textbf{Outils :} Git/GitHub, Docker, Linux, Jupyter, Django, Azure, API REST, UML
+\textbf{Programmation \& requêtage :} Python, SQL (optimisation), ClickHouse, TypeScript/JavaScript, C, Java, HTML/CSS, MATLAB\\[1.2pt]
+\textbf{Analyse de données \& ML :} Pandas, NumPy, SciPy, Scikit-learn, PyTorch, CNN/MLP, clustering, détection d'anomalies, modélisation statistique\\[1.2pt]
+\textbf{Data engineering :} ETL, Apache Spark (Structured Streaming, batch), Apache Kafka, Apache Airflow, Parquet, MySQL, MCD/MLD\\[1.2pt]
+\textbf{Visualisation \& reporting :} Power BI, ECharts, Matplotlib, Seaborn, Plotly, Streamlit, Excel\\[1.2pt]
+\textbf{Outils \& frameworks :} Git/GitHub, Docker, Linux, Angular, Node.js, Django, Jupyter, Azure, API REST, UML
 
 \secgap
 %-------------------- EXPERIENCE --------------------
@@ -73,21 +72,22 @@
 
 \job{Stagiaire Business Intelligence Developer}{3 nov. 2026 -- 2 avr. 2027 (En cours)}{Radisson Hotel Group -- Pulse by RHG}{Madrid, Espagne}
 \begin{itemize}
-  \item Ingénierie de la couche data sur Pulse by RHG, plateforme BI propriétaire de revenue management du groupe
-  \item Optimisation de 20+ procédures ClickHouse et requêtes SQL (scalar hoisting, PREWHERE), réduisant latence et RAM
-  \item Refonte du flux d'ingestion API (-90\% d'appels HTTP) et résolution de l'explosion de partitions pour fluidifier les merges
+  \item Optimisation de 30+ procédures stockées, vues et requêtes API ClickHouse (scalar hoisting, PREWHERE, GROUPING SETS, projections), réduisant latence et RAM
+  \item Refonte du pipeline API ReviewPro en Python (-90\% d'appels HTTP via batching) et modernisation ClickHouse (départitionnement anti-ZooKeeper, vues dynamiques, swaps atomiques)
+  \item Réduction de la latence backend ClickHouse des dashboards et ajout du traçage log\_comment sur Pulse by RHG
+  \item Développement full-stack BI sur Pulse 3.0 (TypeScript, Angular, Node.js) : nouveaux KPI/filtres, exports Excel, i18n FR et Dark Mode global
 \end{itemize}
 
 \itemgap
 \job{Stagiaire Commercial \& Opérations}{Janv. -- Févr. 2025}{Darty}{Paris, France}
 \begin{itemize}
-  \item Merchandising du rayon audio, conseil client et analyse des tendances de ventes pour optimiser le positionnement produit
+  \item Merchandising du rayon audio, démonstrations produit et analyse des ventes pour optimiser le positionnement
 \end{itemize}
 
 \itemgap
 \job{Stagiaire Gestion des Stocks \& Contrôle Qualité}{Juin -- Juil. 2024}{U Express}{Le Havre, France}
 \begin{itemize}
-  \item Rapprochement des livraisons entrantes avec les bons de commande et audit quotidien pour réduire le gaspillage
+  \item Rapprochement des livraisons avec les bons de commande pour fiabiliser les stocks et audit quotidien des DLC
 \end{itemize}
 
 \secgap
@@ -118,7 +118,7 @@
 \textbf{Pipeline d'analyse cybersécurité (Mastercamp ANSSI)} \hfill \textit{Python, Scikit-learn, Django}
 \begin{itemize}
   \item Bulletins CERT-FR (ANSSI) et CVE enrichis avec les scores CVSS et EPSS via les API NVD et FIRST
-  \item Modèles ML (Random Forest, KMeans, Isolation Forest) pour prioriser les vulnérabilités, alertes et tableau de bord Django
+  \item Modèles ML (Random Forest, KMeans, Isolation Forest) pour prioriser les vulnérabilités, alertes e-mail et tableau de bord Django
 \end{itemize}
 
 \itemgap
@@ -136,7 +136,7 @@
 \secgap
 %-------------------- LANGUES & CENTRES D'INTERET --------------------
 \section{Langues \& Centres d'intérêt}
-\textbf{Langues :} Français (langue maternelle) \,|\, Anglais (Courant / C1) \,|\, Espagnol (B1)\\[1.5pt]
-\textbf{Centres d'intérêt :} Badminton (Bureau des Sports de l'EFREI, depuis 2023) \,|\, Tennis (5 ans de pratique)
+\textbf{Langues :} Français (langue maternelle) \,|\, Anglais (Courant / C1) \,|\, Espagnol (B1)\\[1.2pt]
+\textbf{Centres d'intérêt :} Badminton (BDS EFREI, depuis 2023) \,|\, Tennis (5 ans de pratique, repris récemment)
 
 \end{document}
